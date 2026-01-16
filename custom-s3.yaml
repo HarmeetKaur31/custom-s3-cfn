@@ -1,0 +1,22 @@
+Parameters:
+  MyBucketName:
+    Type: String
+    Description: Enter the bucket KeyName
+    Default: custom-s3-cfn-15jan2026
+
+Resources:
+  MyS3Bucket:
+    Type: 'AWS::S3::Bucket'
+    DeletionPolicy: Retain
+    Properties:
+      BucketName: !Ref MyBucketName
+      VersioningConfiguration:
+        Status: Enabled  
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true  
